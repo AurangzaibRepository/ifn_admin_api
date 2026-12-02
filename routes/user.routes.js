@@ -3,8 +3,7 @@ const users = require('../controllers/user.controller');
 const {
     listingValidator
 } = require('../validators/blog.validators');
-const { detailsValidator, changeStatusValidator } = require('../validators/user.validators');
-const { upload } = require('../utils/file.util');
+const { detailsValidator, changeStatusValidator, createValidator, updateValidator } = require('../validators/user.validators');
 const router = express.Router();
 
 module.exports = (app) => {
@@ -91,6 +90,8 @@ module.exports = (app) => {
      *          500:
      *              description: Internal server error
      */
+    router.post('/', createValidator, users.create);
+    router.put('/:id', updateValidator, users.update);
     router.patch('/:id', changeStatusValidator, users.changeStatus);
 
     app.use('/api/users', router);
