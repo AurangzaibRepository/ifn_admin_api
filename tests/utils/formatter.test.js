@@ -1,6 +1,6 @@
 const { formatDate, formatListing } = require('../../utils/formatter.util');
 
-describe('Formatter utilities', () => {
+describe('Formatter utilities tests', () => {
     it('should format date successfully', () => {
         const result = formatDate('2026-05-01');
         
