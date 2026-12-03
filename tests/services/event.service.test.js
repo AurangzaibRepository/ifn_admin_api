@@ -33,4 +33,15 @@ describe('findByAttribute', () => {
             where: { id: 1 }
         });
     });
+
+    it('should return null if no record found', async () => {
+        db.Event.findOne.mockResolvedValue(null);
+        
+        const response = await eventService.findByAttribute('id', 1);
+
+        expect(response).toBeNull();
+        expect(db.Event.findOne).toHaveBeenCalledWith({
+            where: { id: 1 }
+        });
+    });
 });
