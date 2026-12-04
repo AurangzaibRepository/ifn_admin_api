@@ -44,6 +44,11 @@ exports.getDetails = async (id) => {
             model: db.EventRegistration
         }
     });
+
+    if (!data) {
+        return null;
+    }
+    
     data = data.toJSON();
 
     data.registrations = data.EventRegistrations.map((registration) => ({
