@@ -80,21 +80,47 @@ describe('getListing', () => {
     });
 });
 
-/*
+
 describe('getDetails', () => {
     it('should return event details', async () => {
-        db.Event.findByPk.mockResolvedValue({
+        const eventData = {
             id: 1,
-            title: 'Test event'
+            title: 'Test event',
+            EventRegistrations: [
+                {
+                    User: {
+                        first_name: 'Demo',
+                        last_name: 'User',
+                        email: 'demo@gmail.com',
+                        picture: 'user.jpg'
+                    }
+                }
+            ]
+        };
+
+       db.Event.findByPk.mockResolvedValue({
+        toJSON: () => eventData
         });
 
         const response = await eventService.getDetails(1);
 
         expect(response).toEqual({
             id: 1,
-            title: 'Test event'
+            title: 'Test event',
+            registrations: [
+                {
+                    first_name: 'Demo',
+                    last_name: 'User',
+                    email: 'demo@gmail.com',
+                    picture: 'user.jpg'
+                }
+            ]
         });
-        expect(db.Event.findByPk).toHaveBeenCalledWith(1);
+        expect(db.Event.findByPk).toHaveBeenCalledWith(1, {
+            include: {
+                model: db.EventRegistration
+            }
+        });
     });
 
     it('should return null if no event found', async () => {
@@ -109,7 +135,7 @@ describe('getDetails', () => {
             }
         });
     });
-});*/
+});
 
 describe('createRecord', () => {
     it('should create event', async () => {
